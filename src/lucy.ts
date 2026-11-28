@@ -15,7 +15,7 @@ let parserWithMetadata = parser.configure({
     styleTags({
       'initial final': t.modifier,
       // action and guard declare names; as calls they are functions, below.
-      'state machine event input ActionDeclaration/action GuardDeclaration/guard': t.definitionKeyword,
+      'state machine event input view ActionDeclaration/action GuardDeclaration/guard': t.definitionKeyword,
       'use': t.definitionKeyword,
 
       'Arrow ImmediateArrow': t.punctuation,
@@ -33,13 +33,26 @@ let parserWithMetadata = parser.configure({
       Symbol: t.atom,
       TypeName: t.typeName,
       // The name of an input a spawn gives, and the key in event.data or context.key.
-      PropertyName: t.propertyName
+      PropertyName: t.propertyName,
+
+      // A view's markup, highlighted as HTML, and the Lucy values in it:
+      // {key} and {part(name)}.
+      TagName: t.tagName,
+      // As @codemirror/lang-html 0.18 tags attributes.
+      AttributeName: t.propertyName,
+      AttributeValue: t.string,
+      TagMark: t.angleBracket,
+      Text: t.content,
+      HtmlComment: t.blockComment,
+      'ViewValue/{ ViewValue/}': t.special(t.brace),
+      'ViewValue/PropertyName': t.special(t.variableName),
+      'ViewValue/part': t.function(t.variableName)
     }),
     indentNodeProp.add({
-      'StateBlock InvokeBlock MachineBlock TransitionBlock SpawnBlock UseGroup': delimitedIndent({closing: "}"}),
+      'StateBlock InvokeBlock MachineBlock TransitionBlock SpawnBlock UseGroup ViewBody': delimitedIndent({closing: "}"}),
     }),
     foldNodeProp.add({
-      'StateBlock InvokeBlock MachineBlock TransitionBlock SpawnBlock UseGroup': foldInside
+      'StateBlock InvokeBlock MachineBlock TransitionBlock SpawnBlock UseGroup ViewBody': foldInside
     })
   ]
 })
@@ -60,6 +73,7 @@ export const lucyCompletion = lucyLanguage.data.of({
     {label: 'action', type: 'keyword'},
     {label: 'event', type: 'keyword'},
     {label: 'input', type: 'keyword'},
+    {label: 'view', type: 'keyword'},
     {label: 'guard', type: 'function'},
     {label: 'delay', type: 'function'},
     {label: 'assign', type: 'function'},
