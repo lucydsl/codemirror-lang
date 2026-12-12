@@ -3,12 +3,27 @@
 <title>CodeMirror demo</title>
 <script type="module" src="./app.js"></script>
 <script type="text/lucy" id="src">
-state idle {
-  start => guard(:loggedIn) => downloading
-}
+use './dom.js' { inputValue }
 
-state downloading {
+machine greeter {
+  initial state idle {
+    input => assign(name, inputValue)
+    save => saving
+  }
 
+  state saving {
+    done => idle
+    view(status) {
+      <p class="status">Saving {name}…</p>
+    }
+  }
+
+  view {
+    <!-- The name, as it's typed -->
+    <span class="greeting">Name: {name}</span>
+    <input type="text" value={name} on:input={input}>
+    {part(status)}
+  }
 }
 </script>
 
