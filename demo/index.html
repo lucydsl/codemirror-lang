@@ -5,14 +5,30 @@
 <script type="text/lucy" id="src">
 use './dom.js' { inputValue }
 
+machine line {
+  input text
+  input kind = 'plain'
+
+  initial state shown {}
+
+  view {
+    <li class="line" data-kind={kind}>{text}</li>
+  }
+}
+
 machine greeter {
+  input name(string) = 'Ada'
+
   initial state idle {
     input => assign(name, inputValue)
-    save => saving
+    save => guard(!locked) => assign(saved, false) => saving
+    loaded => clear(lines) => append(lines, each(event.data.lines, spawn(line) {
+      text = item.text
+    })) => trim(lines, 100)
   }
 
   state saving {
-    done => idle
+    done => assign(saved, true) => idle
     view(status) {
       <p class="status">Saving {name}…</p>
     }
@@ -20,9 +36,10 @@ machine greeter {
 
   view {
     <!-- The name, as it's typed -->
-    <span class="greeting">Name: {name}</span>
-    <input type="text" value={name} on:input={input}>
+    <span class="greeting" title={'Say "hi"'}>Name: {name}</span>
+    <input type="text" value={name} disabled={!saved} on:input={input}>
     {part(status)}
+    <ul>{lines}</ul>
   }
 }
 </script>

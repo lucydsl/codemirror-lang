@@ -20,6 +20,10 @@ let parserWithMetadata = parser.configure({
 
       'Arrow ImmediateArrow': t.punctuation,
       Number: t.number,
+      'Boolean/true Boolean/false': t.bool,
+      'Null/null': t.null,
+      // The one operator: !done, hidden={!running}.
+      '"!"': t.logicOperator,
       LocalName: t.special(t.variableName),
       String: t.string,
       LineComment: t.lineComment,
@@ -28,7 +32,7 @@ let parserWithMetadata = parser.configure({
       '{ }': t.brace,
       
       'invoke': t.keyword,
-      'InlineAction/action InlineGuard/guard Delay/delay InlineAssign/assign InlineSpawn/spawn InlineSend/send InlineAppend/append InlineRemove/remove OnEvent/on':
+      'InlineAction/action InlineGuard/guard Delay/delay InlineAssign/assign InlineSpawn/spawn InlineSend/send InlineAppend/append InlineRemove/remove InlineClear/clear InlineTrim/trim Each/each OnEvent/on':
         t.function(t.variableName),
       Symbol: t.atom,
       TypeName: t.typeName,
@@ -36,7 +40,7 @@ let parserWithMetadata = parser.configure({
       PropertyName: t.propertyName,
 
       // A view's markup, highlighted as HTML, and the Lucy values in it:
-      // {key} and {part(name)}.
+      // {key}, {user.name}, {!running}, {'text'} and {part(name)}.
       TagName: t.tagName,
       // As @codemirror/lang-html 0.18 tags attributes.
       AttributeName: t.propertyName,
@@ -45,7 +49,7 @@ let parserWithMetadata = parser.configure({
       Text: t.content,
       HtmlComment: t.blockComment,
       'ViewValue/{ ViewValue/}': t.special(t.brace),
-      'ViewValue/PropertyName': t.special(t.variableName),
+      'ViewValue/PropertyName ViewValue/MemberValue/VariableName ViewValue/Not/VariableName': t.special(t.variableName),
       'ViewValue/part': t.function(t.variableName)
     }),
     indentNodeProp.add({
@@ -81,6 +85,13 @@ export const lucyCompletion = lucyLanguage.data.of({
     {label: 'send', type: 'function'},
     {label: 'append', type: 'function'},
     {label: 'remove', type: 'function'},
+    {label: 'clear', type: 'function'},
+    {label: 'trim', type: 'function'},
+    {label: 'each', type: 'function'},
+    {label: 'item', type: 'variable'},
+    {label: 'true', type: 'constant'},
+    {label: 'false', type: 'constant'},
+    {label: 'null', type: 'constant'},
     {label: 'invoke', type: 'function'},
     {label: 'on', type: 'function'},
     {label: 'initial', type: 'keyword'},
