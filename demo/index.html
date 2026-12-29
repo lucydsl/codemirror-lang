@@ -37,7 +37,8 @@ machine greeter {
   view {
     <!-- The name, as it's typed -->
     <span class="greeting" title={'Say "hi"'}>Name: {name}</span>
-    <input type="text" value={name} disabled={!saved} on:input={input}>
+    <input type="text" value={name} disabled={!saved} on:input={input} ref:field>
+    <pre class="preview" set:html={preview}></pre>
     {part(status)}
     <ul>{lines}</ul>
   }
