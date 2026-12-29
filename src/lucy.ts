@@ -32,7 +32,7 @@ let parserWithMetadata = parser.configure({
       '{ }': t.brace,
       
       'invoke': t.keyword,
-      'InlineAction/action InlineGuard/guard Delay/delay InlineAssign/assign InlineSpawn/spawn InlineSend/send InlineAppend/append InlineRemove/remove InlineClear/clear InlineTrim/trim InlineStop/stop Each/each OnEvent/on':
+      'InlineAction/action InlineGuard/guard Delay/delay InlineAssign/assign InlineSpawn/spawn InlineSend/send InlineAppend/append InlineRemove/remove InlineClear/clear InlineTrim/trim InlineStop/stop Is/is Each/each OnEvent/on':
         t.function(t.variableName),
       Symbol: t.atom,
       TypeName: t.typeName,
@@ -40,7 +40,7 @@ let parserWithMetadata = parser.configure({
       PropertyName: t.propertyName,
 
       // A view's markup, highlighted as HTML, and the Lucy values in it:
-      // {key}, {user.name}, {!running}, {'text'} and {part(name)}, also in
+      // {key}, {user.name}, {!running}, {is(js)}, {'text'} and {part(name)}, also in
       // a quoted value's text, class="cell {focus}", whose text is AttributeValue.
       TagName: t.tagName,
       // As @codemirror/lang-html 0.18 tags attributes.
@@ -92,6 +92,7 @@ export const lucyCompletion = lucyLanguage.data.of({
     {label: 'clear', type: 'function'},
     {label: 'trim', type: 'function'},
     {label: 'stop', type: 'function'},
+    {label: 'is', type: 'function'},
     {label: 'each', type: 'function'},
     {label: 'item', type: 'variable'},
     {label: 'true', type: 'constant'},

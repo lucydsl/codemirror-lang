@@ -21,7 +21,7 @@ machine greeter {
 
   initial state idle {
     input => assign(name, inputValue)
-    save => guard(!locked) => assign(saved, false) => saving
+    save => guard(!locked) => guard(!is(saving)) => assign(saved, false) => saving
     loaded => clear(lines) => append(lines, each(event.data.lines, spawn(line) {
       text = item.text
     })) => trim(lines, 100)
@@ -39,6 +39,7 @@ machine greeter {
     <span class="greeting" title={'Say "hi"'}>Name: {name}</span>
     <input type="text" value={name} disabled={!saved} on:input={input} ref:field>
     <pre class="preview" set:html={preview}></pre>
+    <button type="button" aria-busy={is(saving)} on:click={save}>Save</button>
     {part(status)}
     <ul>{lines}</ul>
   }
