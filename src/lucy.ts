@@ -45,6 +45,9 @@ let parserWithMetadata = parser.configure({
       TagName: t.tagName,
       // As @codemirror/lang-html 0.18 tags attributes.
       AttributeName: t.propertyName,
+      // The on:, set: or ref: of an attribute that is Lucy's: on:click,
+      // set:html, ref:editor.
+      LucyPrefix: t.keyword,
       AttributeValue: t.string,
       TagMark: t.angleBracket,
       Text: t.content,
